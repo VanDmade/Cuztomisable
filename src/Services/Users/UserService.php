@@ -176,7 +176,8 @@ class UserService
         }
         // Checks to see if the image exists and is valid prior to uploading it to the bucket
         if ($image && $image->isValid()) {
-            $uploaded = $this->imageService->upload($image);
+            // Profile pictures are shown to other people, so they go on the public disk whatever the app's default is
+            $uploaded = $this->imageService->upload($image, 'uploads', 'public');
             $user->image_id = $uploaded->id;
             $user->save();
         } elseif ($clearImage) {

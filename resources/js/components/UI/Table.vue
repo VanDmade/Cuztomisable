@@ -24,6 +24,14 @@
                         :width="typeof(header.width) != 'undefined' ? header.width : 'auto'"
                         @click="sort(headerIndex)">
                         <span class="cz-table-header-text">{{ header.name }}</span>
+                        <!-- headers: [{ name, value, tooltip: 'What this column means' }] - shown on hovering the icon -->
+                        <span
+                            v-if="header.tooltip"
+                            class="material-icons cz-table-header-help"
+                            :title="header.tooltip"
+                            :aria-label="header.tooltip"
+                            style="font-size: 14px; vertical-align: middle; margin-left: 4px; cursor: help;"
+                            @click.stop>help_outline</span>
                         <span class="cz-table-sorter" v-if="typeof(header.sortable) == 'undefined' || header.sortable">
                             <i class="material-icons sort-icon" v-if="header.sort === 'asc'">expand_less</i>
                             <i class="material-icons sort-icon" v-else-if="header.sort === 'desc'">expand_more</i>

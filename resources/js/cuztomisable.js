@@ -24,6 +24,7 @@ import Textarea from './components/UI/Textarea.vue';
 import Tags from './components/UI/Tags.vue';
 import Form from './components/UI/Form.vue';
 import Autofill from './components/UI/Autofill.vue';
+import SearchSelect from './components/UI/SearchSelect.vue';
 import Modal from './components/UI/Modal.vue';
 import Message from './components/UI/Message.vue';
 import TermsGate from './components/UI/TermsGate.vue';
@@ -326,6 +327,7 @@ export async function loadCuztomisableApp() {
                 'cz-modal': Modal,
                 'cz-image': Image,
                 'cz-autofill': Autofill,
+                'cz-search-select': SearchSelect,
                 'cz-delete': Delete,
                 'cz-datetime': DateTime,
             };
