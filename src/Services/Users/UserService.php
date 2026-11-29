@@ -106,7 +106,10 @@ class UserService
             $user = $this->resolveTarget($actor, $id);
             $emailChanged = $data['email'] !== $user->email;
             $user->name = $data['name'] ?? null;
-            $user->username = $data['username'] ?? null;
+            // Left as it is when the form didn't have it
+            if (array_key_exists('username', $data)) {
+                $user->username = $data['username'] !== '' ? $data['username'] : null;
+            }
             $user->email = $data['email'];
             if ($emailChanged) {
                 // A changed email inherits nothing from the old address's verified status

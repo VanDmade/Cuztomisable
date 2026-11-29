@@ -51,6 +51,12 @@ return [
             'email' => true,
             'phone' => false,
         ],
+        // Whether usernames have to be unique. Set to false and anyone can share one ("Mv91" for any number of people) -
+        // and IF this is set to false, usernames CANNOT be logged in with: each is stored as "{id}-{username}-{id}"
+        // ("1-Mv91-1" for user 1) so the column stays unique, and a login with the plain username never matches it (the
+        // login form turns a username away too). login_with must then have email or phone on. The model reads and
+        // writes just the username (Models\Users\User::username()).
+        'unique_usernames' => true,
         // Lets a user stay logged in across sessions. When true, session_length is ignored.
         'remember' => false,
         // Name of the cookie used to store the web auth token.

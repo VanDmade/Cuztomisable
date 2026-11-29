@@ -40,8 +40,10 @@ class LoginRequest extends CuztomisableRequest
 
     public function rules(): array
     {
+        // Usernames that aren't unique (cuztomisable.login.unique_usernames off) CANNOT be logged in with
+        $usernames = config('cuztomisable.login.unique_usernames', true);
         $params = [
-            'type' => 'required|in:email,phone,username',
+            'type' => 'required|in:email,phone'.($usernames ? ',username' : ''),
             'username' => 'required'.($this->input('type') == 'email' ? '|email' : ''),
             'password' => 'required',
         ];

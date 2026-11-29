@@ -40,7 +40,6 @@ class UserRequest extends CuztomisableRequest
     {
         $this->merge([
             'name' => trim((string) $this->input('name')),
-            'username' => trim((string) $this->input('username')),
             'email' => strtolower(trim((string) $this->input('email'))),
             'timezone' => trim((string) $this->input('timezone')),
             'phone' => strval(cleanPhone($this->input('phone'))),
@@ -52,6 +51,10 @@ class UserRequest extends CuztomisableRequest
             'zip_or_postal_code' => trim((string) $this->input('zip_or_postal_code')),
             'country' => trim((string) $this->input('country')),
         ]);
+        // Only when it's sent - a form without the field (the app's profile page used to be one) keeps the one saved
+        if ($this->has('username')) {
+            $this->merge(['username' => trim((string) $this->input('username'))]);
+        }
         // A phone number without its country gets the app's default one (see the Phone trait)
         $this->merge(['country_code' => $this->countryCodeFor((string) $this->input('phone'))]);
     }
@@ -70,8 +73,8 @@ class UserRequest extends CuztomisableRequest
             $this->input('phone') != '' ? 'required' : 'nullable';
         $params = [
             'name' => 'required',
-            'username' => !config('cuztomisable.login.login_with.email', false) &&
-                !config('cuztomisable.login.login_with.phone', false) ? 'required' : 'nullable',
+            'username' => (!config('cuztomisable.login.login_with.email', false) &&
+                !config('cuztomisable.login.login_with.phone', false) ? 'required' : 'nullable').'|string|max:100',
             'email' => 'required|email',
             'timezone' => 'nullable',
             'timezone_auto' => 'nullable|in:0,1',

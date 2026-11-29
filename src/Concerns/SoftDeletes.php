@@ -41,6 +41,8 @@ trait SoftDeletes
         }
         $this->{$deletedAtColumn} = $time;
         $this->setKeysForSaveQuery($this->newModelQuery())->update($columns);
+        // As Laravel's own does - else a restore() on this same model sees nothing changed and saves nothing
+        $this->syncOriginalAttributes(array_keys($columns));
     }
 
     public function deletedBy(): BelongsTo
