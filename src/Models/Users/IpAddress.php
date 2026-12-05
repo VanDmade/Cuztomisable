@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use VanDmade\Cuztomisable\Concerns\SoftDeletes;
 use VanDmade\Cuztomisable\Observers\Users\IpAddressObserver;
+use VanDmade\Cuztomisable\Concerns\StoresDatesInUtc;
 
 /**
  * An IP address a user has logged in from.
@@ -17,7 +18,7 @@ use VanDmade\Cuztomisable\Observers\Users\IpAddressObserver;
 class IpAddress extends Model
 {
 
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, StoresDatesInUtc;
 
     protected $table = 'user_ip_addresses';
 

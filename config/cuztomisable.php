@@ -1,7 +1,12 @@
 <?php
+
+use VanDmade\Cuztomisable\Models\Organizations\Organization;
+use VanDmade\Cuztomisable\Http\Resources\UserResource;
+use VanDmade\Cuztomisable\Sms\AwsSnsSmsProvider;
+
 return [
     // SmsProviderInterface implementation used to send text messages.
-    'sms_provider' => \VanDmade\Cuztomisable\Sms\AwsSnsSmsProvider::class,
+    'sms_provider' => AwsSnsSmsProvider::class,
     // .env values are read here rather than with env() in the code - once `php artisan config:cache`
     // (or optimize) runs, env() returns null everywhere outside config files.
     // Address for admin notifications and the default admin login seeded by cuztomisable:install.
@@ -15,7 +20,7 @@ return [
     // API Resource classes used to shape outgoing JSON - override with a host app's own
     // subclass to include/exclude different fields, resolved via UserResource::forUser().
     'resources' => [
-        'user' => \VanDmade\Cuztomisable\Http\Resources\UserResource::class,
+        'user' => UserResource::class,
     ],
     'app' => [
         // The route authenticated users land on after login or when they visit a guest-only
@@ -321,7 +326,7 @@ return [
         'enabled' => false,
         // The Organization model class - swap this if your app brings its own instead of
         // using the one Cuztomisable ships by default.
-        'organization_model' => \VanDmade\Cuztomisable\Models\Organizations\Organization::class,
+        'organization_model' => Organization::class,
     ],
     // Social login - filled in from config/social.php by the service provider.
     'social' => [],

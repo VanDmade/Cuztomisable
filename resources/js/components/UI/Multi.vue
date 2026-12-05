@@ -34,7 +34,7 @@
                             type="button"
                             class="button button--danger"
                             :disabled="(removeAll == false && value.length == 1 && alternativeIndex == 0) || disabled"
-                            @click="remove(multiIndex, alternativeIndex == 0 ? null : (alternativeIndex - 1))">{{ isAskingToRemove(multiIndex, alternativeIndex == 0 ? null : (alternativeIndex - 1)) ? 'Are your sure?' : removeLabel }}</button>
+                            @click="remove(multiIndex, alternativeIndex == 0 ? null : (alternativeIndex - 1))">{{ isAskingToRemove(multiIndex, alternativeIndex == 0 ? null : (alternativeIndex - 1)) ? 'Are You Sure?' : removeLabel }}</button>
                     </div>
                     <slot :value="value" :index="multiIndex" :alternativeIndex="alternativeIndex == 0 ? null : (alternativeIndex - 1)" name="settings"></slot>
                 </div>

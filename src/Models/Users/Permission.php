@@ -9,6 +9,7 @@ use VanDmade\Cuztomisable\Concerns\Auditable;
 use VanDmade\Cuztomisable\Concerns\SoftDeletes;
 use VanDmade\Cuztomisable\Models\Organizations\Organization;
 use VanDmade\Cuztomisable\Models\Permission as PermissionModel;
+use VanDmade\Cuztomisable\Concerns\StoresDatesInUtc;
 
 /**
  * The link between a user and a permission granted directly to them.
@@ -16,7 +17,7 @@ use VanDmade\Cuztomisable\Models\Permission as PermissionModel;
 class Permission extends Model
 {
 
-    use HasFactory, Auditable, SoftDeletes;
+    use HasFactory, Auditable, SoftDeletes, StoresDatesInUtc;
 
     protected $table = 'user_permissions';
 

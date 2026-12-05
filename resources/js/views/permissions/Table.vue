@@ -47,19 +47,15 @@
         <cz-modal ref="deletePermissionModal" modal-width="380px" @close="id = null">
             <h3 class="card-title">Delete Permission?</h3>
             <h6 class="card-subtitle mb-6 text-muted">About to delete this permission. Hope you’re sure…</h6>
-            <div class="row">
-                <div class="col col-md-6 col-12">
-                    <button type="button"
-                        class="button button--primary button--block mb-0"
-                        :disabled="submitting"
-                        @click="remove">Yes</button>
-                </div>
-                <div class="col col-md-6 col-12">
-                    <button type="button"
-                        class="button button--secondary button--block mb-0"
-                        :disabled="submitting"
-                        @click="$refs.deletePermissionModal.close()">No</button>
-                </div>
+            <div class="cz-button-row">
+                <button type="button"
+                    class="button button--primary button-width mb-0"
+                    :disabled="submitting"
+                    @click="remove">Yes</button>
+                <button type="button"
+                    class="button button--secondary button-width mb-0"
+                    :disabled="submitting"
+                    @click="$refs.deletePermissionModal.close()">No</button>
             </div>
         </cz-modal>
     </div>

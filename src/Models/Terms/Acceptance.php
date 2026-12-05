@@ -4,12 +4,15 @@ namespace VanDmade\Cuztomisable\Models\Terms;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use VanDmade\Cuztomisable\Concerns\StoresDatesInUtc;
 
 /**
  * A user's acceptance of a terms & conditions version.
  */
 class Acceptance extends Model
 {
+
+    use StoresDatesInUtc;
 
     protected $table = 'terms_acceptances';
 

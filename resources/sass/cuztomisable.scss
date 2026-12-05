@@ -189,18 +189,20 @@ input:-webkit-autofill {
     }
 }
 .cz-checkbox-row {
-    // A subtitle makes the label block two lines, so the checkbox square is switched from
-    // Bootstrap's float-based layout (which top-aligns it to the first line) to flex, centering
-    // it against the label+subtitle block as a whole instead.
-    display: flex;
+    // A grid - the checkbox lines up with its label's text, and a subtitle (.cz-checkbox-subtitle)
+    // goes under the label, lined up with its first letter, the rest of the width.
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 8px;
     align-items: center;
     .form-check-input {
         float: none;
+        margin-top: 0;
         margin-left: 0;
-        flex-shrink: 0;
     }
-    .cz-checkbox-text {
-        margin-left: 8px;
+    .cz-checkbox-subtitle {
+        grid-column: 2;
+        margin-top: 4px;
     }
 }
 // Shared by every compact "title + description, action on the right" row on the account
@@ -1474,6 +1476,9 @@ input:-webkit-autofill {
     }
 }
 .cz-form-textarea {
+    // A strip across the top so text scrolled under the floated label doesn't show through it - the field's own
+    // background and rounded top corners, so it never shows as a box or clips the border. Only once there's text in it:
+    // an empty field's label sits in the middle with nothing under it
     &::before {
         content: '';
         position: absolute;
@@ -1481,13 +1486,21 @@ input:-webkit-autofill {
         left: 1px;
         right: 1px;
         height: 1.3rem;
-        background: white;
+        background: $input-bg;
         z-index: 1;
         pointer-events: none;
-        border-radius: inherit;
+        border-top-left-radius: calc(var(--bs-border-radius) - 1px);
+        border-top-right-radius: calc(var(--bs-border-radius) - 1px);
+    }
+    &:has(> textarea.empty)::before {
+        display: none;
     }
     > label {
         z-index: 2;
+        // Bootstrap's own box behind a floated textarea label - the strip above does that job, so it's see-through
+        &::after {
+            background-color: transparent !important;
+        }
     }
     // Matches the disabled textarea's grey so the strip behind the label doesn't show as white
     &.cz-form-textarea--disabled::before {
@@ -1570,6 +1583,36 @@ input:-webkit-autofill {
     .cz-form-error {
         font-size: 12px;
         color: $color-danger;
+    }
+    .cz-form-detail {
+        font-size: 12px;
+        color: #666;
+    }
+}
+// A form's or modal's buttons (Save, Cancel...) - side by side at their own width (.button-width), a gap between; each
+// the full width, stacked, on a phone. The same as a form's own buttons (the team form's Save / Nevermind)
+.cz-button-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    @media (max-width: 767px) {
+        flex-direction: column;
+        align-items: stretch;
+        .button {
+            width: 100%;
+        }
+    }
+}
+// The site's loading image (Loading.vue) - shown as it is, spinning
+.cz-loading-image {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    animation: spin 2s linear infinite;
+    &--small {
+        width: 40px;
+        height: 40px;
     }
 }
 .cz-form-input-link {
@@ -2418,6 +2461,25 @@ input:-webkit-autofill {
         overflow: hidden;
         text-overflow: ellipsis;
     }
+    // A flush column (headers: [{ flush: true }]) - nothing above or below its content (an image), its sides kept
+    .cz-table-column--flush .cz-table-data {
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+    // Its thumbnail sits in the cell's own padding - none of the margin it has on its own
+    .cz-table-row .cz-table-column.cz-table-column--flush img.cz-table-image {
+        display: block;
+        margin: 0;
+    }
+    // A row's picture (in a flush column, 76px wide) - every table's the same: square, rounded, cropped to fit
+    .cz-table-row .cz-table-column img.cz-table-thumb {
+        display: block;
+        width: 44px;
+        height: 44px;
+        margin: 0 auto;
+        border-radius: 10px;
+        object-fit: cover;
+    }
     .cz-table-data.cz-table-multi-line {
         white-space: unset;
         overflow: unset;
@@ -2587,6 +2649,33 @@ input:-webkit-autofill {
 .cz-settings-row-info {
     flex: 1;
     min-width: 0;
+}
+// cz-select's clear button (the clearable prop) - an X just left of the arrow, the same look as the date pickers' own
+.cz-form-input {
+    .cz-select-clear {
+        position: absolute;
+        top: 0;
+        right: 2.25rem;
+        // The select's own height - not the wrapper's, which includes the error footer
+        height: calc(3.5rem + 2px);
+        display: flex;
+        align-items: center;
+        border: none;
+        background: none;
+        padding: 0 6px;
+        cursor: pointer;
+        color: $color-muted;
+        z-index: 3;
+        .material-icons {
+            font-size: 20px;
+        }
+        &:hover {
+            color: $color-text;
+        }
+    }
+    &:not(.form-floating) .cz-select-clear {
+        height: 100%;
+    }
 }
 // Date / time pickers (cz-datepicker, cz-timepicker, cz-datetimepicker - see UI/Datetime.vue)
 .cz-picker {

@@ -5,6 +5,7 @@ namespace VanDmade\Cuztomisable\Models\Questionnaire;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use VanDmade\Cuztomisable\Concerns\SoftDeletes;
+use VanDmade\Cuztomisable\Concerns\StoresDatesInUtc;
 
 /**
  * One questionnaire question. Its text fields hold language keys, and target_table / target_column say where the
@@ -13,7 +14,7 @@ use VanDmade\Cuztomisable\Concerns\SoftDeletes;
 class Question extends Model
 {
 
-    use SoftDeletes;
+    use SoftDeletes, StoresDatesInUtc;
 
     public const TYPES = ['boolean', 'select', 'multi_select', 'text', 'number', 'date'];
 

@@ -34,4 +34,10 @@ return [
         'default_quality' => 80,
         'default_size' => 300 * 1024, // 300KB
     ],
+    // Middleware\Idempotent - a write sent again with the same Idempotency-Key
+    'idempotency' => [
+        'in_progress' => 'That request is still being worked on - try again in a moment.',
+        'key_reused' => 'That Idempotency-Key was already used for a different request.',
+        'invalid_key' => 'The Idempotency-Key is too long.',
+    ],
 ];

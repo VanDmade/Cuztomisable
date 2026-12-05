@@ -11,6 +11,7 @@ use VanDmade\Cuztomisable\Concerns\Auditable;
 use VanDmade\Cuztomisable\Concerns\HasOrganization;
 use VanDmade\Cuztomisable\Concerns\SoftDeletes;
 use VanDmade\Cuztomisable\Models\Permission as PermissionModel;
+use VanDmade\Cuztomisable\Concerns\StoresDatesInUtc;
 
 /**
  * A role that groups permissions together.
@@ -18,7 +19,7 @@ use VanDmade\Cuztomisable\Models\Permission as PermissionModel;
 class Role extends Model
 {
 
-    use HasFactory, Auditable, SoftDeletes, HasOrganization;
+    use HasFactory, Auditable, SoftDeletes, HasOrganization, StoresDatesInUtc;
 
     protected $table = 'roles';
 

@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use VanDmade\Cuztomisable\Concerns\Auditable;
+use VanDmade\Cuztomisable\Concerns\StoresDatesInUtc;
 
 /**
  * A version of the terms & conditions.
@@ -13,7 +14,7 @@ use VanDmade\Cuztomisable\Concerns\Auditable;
 class TermsAndConditions extends Model
 {
 
-    use Auditable;
+    use Auditable, StoresDatesInUtc;
 
     protected $table = 'terms_and_conditions';
 

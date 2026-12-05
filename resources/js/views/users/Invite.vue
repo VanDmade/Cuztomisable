@@ -32,19 +32,15 @@
                         @change="errors = [];"
                         type="radio"
                         :disabled="submitting" />
-                    <div class="row mt-4">
-                        <div class="col col-md-6 col-12">
-                            <button type="submit"
-                                @click="save"
-                                class="button button--primary button--block mb-0"
-                                :disabled="submitting">Invite</button>
-                        </div>
-                        <div class="col col-md-6 col-12">
-                            <button type="button"
-                                class="button button--secondary button--block mb-0"
-                                :disabled="submitting"
-                                @click="close">Nevermind</button>
-                        </div>
+                    <div class="cz-button-row mt-4">
+                        <button type="submit"
+                            @click="save"
+                            class="button button--primary button-width mb-0"
+                            :disabled="submitting">Invite</button>
+                        <button type="button"
+                            class="button button--secondary button-width mb-0"
+                            :disabled="submitting"
+                            @click="close">Nevermind</button>
                     </div>
                 </cz-form>
             </div>

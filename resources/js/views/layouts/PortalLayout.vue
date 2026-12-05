@@ -10,11 +10,11 @@
             :mobile-breakpoint="992">
             <template #right="{ isMobile, closeMenu }">
                 <div v-if="!isMobile" class="navbar-text text-white d-inline-flex align-items-center pl-0 pt-0 pb-0 pr-6 mr-4" style="border-right: 1px solid #fff">
-                    <img class="profile-image" :src="$store.state.user?.image || $url+'profile.png'" @click="$router.push({ name: 'profile' })">
+                    <img class="profile-image" :src="$store.state.user?.image || $url+'default/profile.jpg'" @click="$router.push({ name: 'profile' })">
                     <span class="pl-2">{{ $store.state.user?.name }}</span>
                 </div>
                 <div v-else class="navbar-text text-white text-center h4 mb-0 mt-3">
-                    <img class="collapsed-profile-image" style="cursor: pointer;" :src="$store.state.user?.image || $url+'profile.png'" @click="closeMenu(); $router.push({ name: 'profile' })">
+                    <img class="collapsed-profile-image" style="cursor: pointer;" :src="$store.state.user?.image || $url+'default/profile.jpg'" @click="closeMenu(); $router.push({ name: 'profile' })">
                     <span class="collapsed-profile-name">{{ $store.state.user?.name }}</span>
                 </div>
                 <hr v-if="isMobile" class="mobile-logout-divider">
@@ -148,7 +148,8 @@ export default {
         navigation: function() {
             const nav = this.$cuztomisable?.navigation;
             if (Array.isArray(nav) && nav.length) {
-                return nav;
+                // A link with a permission (config cuztomisable.app.navigation) is only shown to those who have it
+                return nav.filter((item) => !item.permission || this.$store.getters.hasPermission(item.permission));
             }
             return [];
         },

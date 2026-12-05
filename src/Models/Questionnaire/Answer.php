@@ -4,6 +4,7 @@ namespace VanDmade\Cuztomisable\Models\Questionnaire;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use VanDmade\Cuztomisable\Concerns\StoresDatesInUtc;
 
 /**
  * A user's answer to a questionnaire question, as they first gave it. The question's target column holds the
@@ -11,6 +12,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class Answer extends Model
 {
+
+    use StoresDatesInUtc;
 
     protected $table = 'questionnaire_answers';
 

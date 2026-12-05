@@ -4,7 +4,7 @@
             <div class="auth-card__header">
                 <img :src="$url+'logo.png'" class="auth-card__logo">
                 <div class="auth-card__header-text">
-                    <h1 class="auth-card__title">Log in</h1>
+                    <h1 class="auth-card__title">Log In</h1>
                     <p class="auth-card__subtitle">Welcome back to {{ appName }}</p>
                 </div>
             </div>
@@ -27,7 +27,7 @@
                     :link="{ name: 'forgot' }"
                     link-text="Forgot password?" />
                 <div class="form-buttons">
-                    <button type="submit" class="button button--primary button--block" :disabled="submitting">Log in</button>
+                    <button type="submit" class="button button--primary button--block" :disabled="submitting">Log In</button>
                 </div>
             </cz-form>
         </div>

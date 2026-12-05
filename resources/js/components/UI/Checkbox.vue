@@ -13,10 +13,9 @@
                     :value="inputTrueValue"
                     :readonly="readonly"
                     @input="errorList = []">
-                <div v-if="!noLabel" class="cz-checkbox-text">
-                    <label class="form-check-label" :for="id">{{ label }}</label>
-                    <label class="note cz-checkbox-subtitle mb-0" :for="id">{{ subtitle }}</label>
-                </div>
+                <label v-if="!noLabel" class="form-check-label" :for="id">{{ label }}</label>
+                <!-- The note under the label, starting where its text does, and running the rest of the width -->
+                <label v-if="!noLabel" class="note cz-checkbox-subtitle mb-0" :for="id">{{ subtitle }}</label>
             </div>
         </template>
         <template v-else>

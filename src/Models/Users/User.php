@@ -12,6 +12,7 @@ use VanDmade\Cuztomisable\Concerns\BelongsToOrganizations;
 use VanDmade\Cuztomisable\Concerns\CuztomisableUser;
 use VanDmade\Cuztomisable\Concerns\SoftDeletes;
 use VanDmade\Cuztomisable\Database\Factories\UserFactory;
+use VanDmade\Cuztomisable\Concerns\StoresDatesInUtc;
 
 /**
  * The default concrete User model Cuztomisable ships.
@@ -19,7 +20,7 @@ use VanDmade\Cuztomisable\Database\Factories\UserFactory;
 class User extends Authenticatable
 {
 
-    use HasFactory, HasApiTokens, SoftDeletes, Auditable, CuztomisableUser, BelongsToOrganizations;
+    use HasFactory, HasApiTokens, SoftDeletes, Auditable, CuztomisableUser, BelongsToOrganizations, StoresDatesInUtc;
 
     protected $table = 'users';
 

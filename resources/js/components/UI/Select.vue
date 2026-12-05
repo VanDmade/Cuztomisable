@@ -19,8 +19,19 @@
                 :value="yesNo ? item.value : (typeof(item[inputValue]) == 'undefined' ? item : item[inputValue])">{{ yesNo ? item.text : (typeof(item[inputText]) == 'undefined' ? item : item[inputText]) }}</option>
         </select>
         <label v-if="label != null && label != ''" :for="id" class="form-label cz-form-label" :class="{ 'empty': isEmpty }">{{ label }}</label>
+        <!-- clearable: an X to empty it, the same as the date pickers' - rather than a blank option in the list -->
+        <button
+            v-if="clearable && !isEmpty && !disabled && !readonly"
+            type="button"
+            class="cz-select-clear"
+            tabindex="-1"
+            aria-label="Clear"
+            @click="value = ''">
+            <span class="material-icons">close</span>
+        </button>
         <ul v-if="!hideDetails" class="form-errors cz-form-errors mb-2">
             <li v-for="(error, i) in errorList" :key="id+'-error-'+i" class="form-error cz-form-error">{{ error }}</li>
+            <li v-if="details && errorList.length == 0" class="form-detail cz-form-detail">{{ details }}</li>
         </ul>
     </div>
 </template>
@@ -109,6 +120,8 @@ export default {
         label: { type: String, default: null },
         inputClass: { type: String, default: '' },
         errors: { type: [Array, Object], default: [] },
+        // A note under it, where its errors go (grey, not red) - shown while there are no errors
+        details: { type: String, default: null },
         disabled: { type: Boolean, default: false },
         required: { type: Boolean, default: true },
         readonly: { type: Boolean, default: false },
@@ -123,6 +136,8 @@ export default {
         placeholder: { type: String, default: null },
         dense: { type: Boolean, default: false },
         autoSelectFirst: { type: Boolean, default: true },
+        // Shows an X that empties it (only once something's picked)
+        clearable: { type: Boolean, default: false },
     }
 }
 </script>

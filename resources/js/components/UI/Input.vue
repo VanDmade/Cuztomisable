@@ -42,6 +42,7 @@
         <div v-if="!hideDetails || link" class="cz-form-input-footer">
             <ul v-if="!hideDetails" class="form-errors cz-form-errors mb-2">
                 <li v-for="(error, i) in errorList" :key="id+'-error-'+i" class="form-error cz-form-error">{{ error }}</li>
+                <li v-if="details && errorList.length == 0" class="form-detail cz-form-detail">{{ details }}</li>
             </ul>
             <router-link v-if="link" :to="link" class="cz-form-input-link button--link">{{ linkText }}</router-link>
         </div>
@@ -124,6 +125,8 @@ export default {
         inputClass: { type: String, default: '' },
         autocomplete: { type: String, default: '' },
         errors: { type: [Array, Object], default: [] },
+        // A note under it, where its errors go (grey, not red) - shown while there are no errors
+        details: { type: String, default: null },
         disabled: { type: Boolean, default: false },
         readonly: { type: Boolean, default: false },
         format: { type: String, default: null },

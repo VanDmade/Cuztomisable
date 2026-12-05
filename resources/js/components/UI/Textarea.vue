@@ -4,6 +4,7 @@
         <div ref="editor" class="cz-quill-editor" :style="{ 'min-height': height }"></div>
         <ul v-if="!hideDetails" class="form-errors cz-form-errors mb-2">
             <li v-for="(error, i) in errorList" :key="id+'-error-'+i" class="form-error cz-form-error">{{ error }}</li>
+            <li v-if="details && errorList.length == 0" class="form-detail cz-form-detail">{{ details }}</li>
         </ul>
     </div>
     <div v-else class="form-floating cz-form-input cz-form-textarea"
@@ -22,6 +23,7 @@
         <label v-if="label != null && label != ''" :for="id" class="form-label cz-form-label">{{ label }}</label>
         <ul v-if="!hideDetails" class="form-errors cz-form-errors mb-2">
             <li v-for="(error, i) in errorList" :key="id+'-error-'+i" class="form-error cz-form-error">{{ error }}</li>
+            <li v-if="details && errorList.length == 0" class="form-detail cz-form-detail">{{ details }}</li>
         </ul>
     </div>
 </template>
@@ -112,6 +114,8 @@ export default {
         maxlength: { type: Number, default: null },
         inputClass: { type: String, default: '' },
         errors: { type: [Array, Object], default: [] },
+        // A note under it, where its errors go (grey, not red) - shown while there are no errors
+        details: { type: String, default: null },
         disabled: { type: Boolean, default: false },
         readonly: { type: Boolean, default: false },
         hideDetails: { type: Boolean, default: false },

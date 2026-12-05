@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use VanDmade\Cuztomisable\Concerns\Auditable;
 use VanDmade\Cuztomisable\Concerns\SoftDeletes;
+use VanDmade\Cuztomisable\Concerns\StoresDatesInUtc;
 use Exception;
 
 /**
@@ -17,7 +18,8 @@ use Exception;
  */
 class Image extends Model
 {
-    use HasFactory, SoftDeletes, Auditable;
+
+    use HasFactory, SoftDeletes, Auditable, StoresDatesInUtc;
 
     protected $table = 'images';
 

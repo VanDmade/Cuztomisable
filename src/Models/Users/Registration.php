@@ -10,6 +10,7 @@ use Carbon\Carbon;
 use VanDmade\Cuztomisable\Concerns\Auditable;
 use VanDmade\Cuztomisable\Concerns\HasOrganization;
 use VanDmade\Cuztomisable\Concerns\SoftDeletes;
+use VanDmade\Cuztomisable\Concerns\StoresDatesInUtc;
 
 /**
  * An invite/registration link.
@@ -17,7 +18,7 @@ use VanDmade\Cuztomisable\Concerns\SoftDeletes;
 class Registration extends Model
 {
 
-    use HasFactory, SoftDeletes, Auditable, HasOrganization;
+    use HasFactory, SoftDeletes, Auditable, HasOrganization, StoresDatesInUtc;
 
     protected $table = 'user_registrations';
 

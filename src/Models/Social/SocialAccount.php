@@ -5,6 +5,7 @@ namespace VanDmade\Cuztomisable\Models\Social;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use VanDmade\Cuztomisable\Concerns\StoresDatesInUtc;
 
 /**
  * A linked third-party social provider account (e.g. Google, Facebook) for a user.
@@ -12,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class SocialAccount extends Model
 {
 
-    use HasFactory;
+    use HasFactory, StoresDatesInUtc;
 
     protected $table = 'social_accounts';
 

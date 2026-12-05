@@ -3,19 +3,15 @@
         <slot></slot>
         <cz-modal ref="fmFormModal">
             <h3 class="card-title">{{ leaveMessage }}</h3>
-            <div class="row">
-                <div class="col col-md-6 col-12">
-                    <button type="button"
-                        class="button button--primary button--block"
-                        :disabled="submitting"
-                        @click="leave()">{{ yesMessage }}</button>
-                </div>
-                <div class="col col-md-6 col-12">
-                    <button type="button"
-                        class="button button--secondary button--block"
-                        :disabled="submitting"
-                        @click="$refs.fmFormModal.close()">{{ noMessage }}</button>
-                </div>
+            <div class="cz-button-row">
+                <button type="button"
+                    class="button button--primary button-width mb-0"
+                    :disabled="submitting"
+                    @click="leave()">{{ yesMessage }}</button>
+                <button type="button"
+                    class="button button--secondary button-width mb-0"
+                    :disabled="submitting"
+                    @click="$refs.fmFormModal.close()">{{ noMessage }}</button>
             </div>
         </cz-modal>
     </form>

@@ -6,7 +6,7 @@
             <slot></slot>
             <div :class="{ 'd-grid': breakpoint('sm') }" class="mt-4">
                 <button type="button" :disabled="disabled" @click="remove" class="btn btn-danger" :class="{ 'mb-4': breakpoint('sm'), 'mr-4': !breakpoint('sm') }">Delete</button>
-                <button type="button" :disabled="disabled" class="btn btn-secondary" @click="$emit('close')">Go back</button>
+                <button type="button" :disabled="disabled" class="btn btn-secondary" @click="$emit('close')">Go Back</button>
             </div>
         </div>
     </div>

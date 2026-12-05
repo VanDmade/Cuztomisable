@@ -15,7 +15,9 @@
                 </div>
             </template>
             <template v-slot:image="item">
-                <img class="cz-table-image" :src="item.image != null ? $url + item.image.path : $url + 'profile.png'">
+                <div class="cz-table-data">
+                    <img class="cz-table-thumb" :src="item.image != null ? $url + item.image.path : $url + 'default/profile.jpg'" alt="">
+                </div>
             </template>
             <template v-slot:name="item">
                 <div class="cz-table-data">
@@ -68,19 +70,15 @@
         <cz-modal ref="deleteUserModal" modal-width="380px" @close="id = null">
             <h3 class="card-title">Delete User?</h3>
             <h6 class="card-subtitle mb-6 text-muted">Send this user on a one-way trip to Deletionville.</h6>
-            <div class="row">
-                <div class="col col-md-6 col-12">
-                    <button type="button"
-                        class="button button--danger button--block mb-0"
-                        :disabled="submitting"
-                        @click="remove">Yes</button>
-                </div>
-                <div class="col col-md-6 col-12">
-                    <button type="button"
-                        class="button button--secondary button--block mb-0"
-                        :disabled="submitting"
-                        @click="$refs.deleteUserModal.close()">No</button>
-                </div>
+            <div class="cz-button-row">
+                <button type="button"
+                    class="button button--danger button-width mb-0"
+                    :disabled="submitting"
+                    @click="remove">Yes</button>
+                <button type="button"
+                    class="button button--secondary button-width mb-0"
+                    :disabled="submitting"
+                    @click="$refs.deleteUserModal.close()">No</button>
             </div>
         </cz-modal>
     </div>
@@ -93,7 +91,7 @@ export default {
             submitting: false,
             url: '/users',
             headers: [
-                { name: '', value: 'image', sortable: false, width: '58px' },
+                { name: '', value: 'image', sortable: false, width: '76px', flush: true },
                 { name: 'Name', value: 'name', width: '340px' },
                 { name: 'Phone', value: 'phone', sortable: false, width: '20%' },
                 { name: 'Last Accessed', value: 'last_used_at', width: '20%' },

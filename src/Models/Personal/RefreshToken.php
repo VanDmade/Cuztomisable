@@ -4,6 +4,7 @@ namespace VanDmade\Cuztomisable\Models\Personal;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use VanDmade\Cuztomisable\Concerns\StoresDatesInUtc;
 
 /**
  * A refresh token issued to a mobile client.
@@ -11,7 +12,7 @@ use Illuminate\Database\Eloquent\Model;
 class RefreshToken extends Model
 {
 
-    use HasFactory;
+    use HasFactory, StoresDatesInUtc;
 
     protected $table = 'personal_refresh_tokens';
 

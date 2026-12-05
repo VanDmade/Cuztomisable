@@ -1,5 +1,8 @@
 <?php
 
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
 /**
  * Global helper functions - consolidated from the former Helpers/Date.php and Helpers/Global.php
  * (Step 5 of the refactor plan) into one file. Signatures unchanged.
@@ -58,8 +61,8 @@ function toTimezone($date, $fromTz, $toTz, $format = 'Y-m-d H:i:s')
 function fromUserTimezone($date, $format = 'Y-m-d H:i:s')
 {
 	$userTz = config('app.timezone', 'UTC');
-	if (class_exists('Illuminate\\Support\\Facades\\Auth') && \Illuminate\Support\Facades\Auth::check()) {
-		$userTz = \Illuminate\Support\Facades\Auth::user()->timezone ?? $userTz;
+	if (class_exists('Illuminate\\Support\\Facades\\Auth') && Auth::check()) {
+		$userTz = Auth::user()->timezone ?? $userTz;
 	}
 	return toTimezone($date, $userTz, config('app.timezone', 'UTC'), $format);
 }
@@ -77,8 +80,8 @@ function fromUserTimezone($date, $format = 'Y-m-d H:i:s')
 function toUserTimezone($date, $format = 'Y-m-d H:i:s')
 {
 	$userTz = config('app.timezone', 'UTC');
-	if (class_exists('Illuminate\\Support\\Facades\\Auth') && \Illuminate\Support\Facades\Auth::check()) {
-		$userTz = \Illuminate\Support\Facades\Auth::user()->timezone ?? $userTz;
+	if (class_exists('Illuminate\\Support\\Facades\\Auth') && Auth::check()) {
+		$userTz = Auth::user()->timezone ?? $userTz;
 	}
 	return toTimezone($date, config('app.timezone', 'UTC'), $userTz, $format);
 }
@@ -194,7 +197,7 @@ function splitPhoneNumber(?string $combined): array
 \******************************************************************************/
 function getIpAddress(): ?string
 {
-    $request = app(\Illuminate\Http\Request::class);
+    $request = app(Request::class);
     if (!empty($request->server('HTTP_CLIENT_IP'))) {
         return trim($request->server('HTTP_CLIENT_IP'));
     } elseif (!empty($request->server('HTTP_X_FORWARDED_FOR'))) {

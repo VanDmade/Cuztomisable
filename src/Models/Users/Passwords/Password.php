@@ -5,6 +5,7 @@ namespace VanDmade\Cuztomisable\Models\Users\Passwords;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Auth;
+use VanDmade\Cuztomisable\Concerns\StoresDatesInUtc;
 
 /**
  * A user's past password hash, kept to block reuse.
@@ -12,7 +13,7 @@ use Auth;
 class Password extends Model
 {
 
-    use HasFactory;
+    use HasFactory, StoresDatesInUtc;
 
     protected $table = 'user_passwords';
 

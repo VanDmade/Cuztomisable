@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Auth;
+use VanDmade\Cuztomisable\Concerns\StoresDatesInUtc;
 
 /**
  * A user's (or guest's) in-progress form/wizard state.
@@ -14,7 +15,7 @@ use Illuminate\Support\Facades\Auth;
 class Form extends Model
 {
 
-    use HasFactory;
+    use HasFactory, StoresDatesInUtc;
 
     protected $table = 'formora';
 

@@ -147,7 +147,7 @@ export default {
     props: {
         modelValue: { type: [File, Object, String], default: '' },
         src: { type: String, required: true },
-        default: { type: String, default: 'profile.png' },
+        default: { type: String, default: 'default/profile.jpg' },
         alt: { type: String, default: '' },
         imgClass: { type: String, default: '' },
         uploader: { type: Boolean, default: false },

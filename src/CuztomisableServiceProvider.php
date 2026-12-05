@@ -14,6 +14,7 @@ use Inertia\Inertia;
 use VanDmade\Cuztomisable\Console\Commands\InstallCommand;
 use VanDmade\Cuztomisable\Http\Controllers\BrandingController;
 use VanDmade\Cuztomisable\Middleware\CheckPermission;
+use VanDmade\Cuztomisable\Middleware\Idempotent::class
 use VanDmade\Cuztomisable\Middleware\RequireAdmin;
 use VanDmade\Cuztomisable\Middleware\RequireCurrentTerms;
 use VanDmade\Cuztomisable\Middleware\RequireQuestionnaire;
@@ -37,6 +38,7 @@ class CuztomisableServiceProvider extends ServiceProvider
         $router->aliasMiddleware('throttler', Throttler::class);
         $router->aliasMiddleware('require-current-terms', RequireCurrentTerms::class);
         $router->aliasMiddleware('require-questionnaire', RequireQuestionnaire::class);
+        $router->aliasMiddleware('idempotent', Idempotent::class);
         $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
         $this->loadViewsFrom(__DIR__.'/../resources/views/emails', 'cuztomisable');
         if ($this->app->runningInConsole()) {
@@ -60,12 +62,10 @@ class CuztomisableServiceProvider extends ServiceProvider
                 SubstituteBindings::class,
             ])
             ->group(__DIR__.'/../routes/api.php');
-
         // Served through Laravel (with a long cache lifetime) instead of publishing raw files
         // into the host's public/ folder - works regardless of whether Inertia is installed.
         Route::get('/cuztomisable/{filename}', [BrandingController::class, 'show'])
             ->where('filename', '[A-Za-z0-9_\-\.]+');
-
         // Only if the host installed inertiajs/inertia-laravel themselves - no middleware class
         // of our own, just Inertia's own render() call under the same web-safe middleware the
         // API routes already use.
@@ -100,6 +100,7 @@ class CuztomisableServiceProvider extends ServiceProvider
         $this->mergeConfigFrom(__DIR__.'/../config/passwords.php', 'cuztomisable.account.passwords');
         $this->mergeConfigFrom(__DIR__.'/../config/social.php', 'cuztomisable.social');
         $this->mergeConfigFrom(__DIR__.'/../config/questionnaire.php', 'cuztomisable.questionnaire');
+        $this->mergeConfigFrom(__DIR__.'/../config/idempotency.php', 'cuztomisable.idempotency');
         $this->configureSocialiteServices();
         $this->app->bind(SmsProviderInterface::class, config('cuztomisable.sms_provider', AwsSnsSmsProvider::class));
         // Separates the resources into sections to allow for ease of re-publishing and organization.

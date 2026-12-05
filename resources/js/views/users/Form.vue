@@ -2,9 +2,15 @@
     <div class="page container-fluid">
         <cz-loading :loading="loading || $store.state.loading"></cz-loading>
         <template v-if="!loading">
+            <!-- Back to the users, as a team's page has back to the teams -->
+            <div class="d-flex align-items-center justify-content-between mb-4">
+                <button type="button" class="button button--secondary button--small" @click="$router.push({ name: 'users' })">
+                    <span class="material-icons" style="font-size: 16px; vertical-align: middle;">arrow_back</span> Users
+                </button>
+            </div>
             <div class="card pa-6 mb-4 cz-user-summary">
                 <cz-image
-                    :src="savedImage || $url+'profile.png'"
+                    :src="savedImage || $url+'default/profile.jpg'"
                     alt="User Image"
                     img-class="cz-image cz-user-summary-image"
                     v-model="form.image"
@@ -90,10 +96,6 @@
                         :class="{ active: tab === 'logs' }"
                         @click="tab = 'logs'">Logs</button>
                 </div>
-                <button type="button" class="cz-tabs-go-back" @click="goBack()">
-                    <span class="material-icons">arrow_back</span>
-                    Back
-                </button>
             </div>
             <div v-show="tab === 'details'" class="card pa-6">
                 <cz-form ref="userForm" :form="form" @save="save">

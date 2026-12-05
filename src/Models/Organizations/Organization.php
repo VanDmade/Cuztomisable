@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use VanDmade\Cuztomisable\Concerns\CuztomisableOrganization;
 use VanDmade\Cuztomisable\Concerns\SoftDeletes;
+use VanDmade\Cuztomisable\Concerns\StoresDatesInUtc;
 
 /**
  * The default concrete Organization model Cuztomisable ships.
@@ -13,7 +14,7 @@ use VanDmade\Cuztomisable\Concerns\SoftDeletes;
 class Organization extends Model
 {
 
-    use HasFactory, SoftDeletes, CuztomisableOrganization;
+    use HasFactory, SoftDeletes, CuztomisableOrganization, StoresDatesInUtc;
 
     protected $table = 'organizations';
 

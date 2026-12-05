@@ -10,6 +10,7 @@ use VanDmade\Cuztomisable\Concerns\SoftDeletes;
 use VanDmade\Cuztomisable\Models\Organizations\Organization;
 use VanDmade\Cuztomisable\Models\Users;
 use Auth;
+use VanDmade\Cuztomisable\Concerns\StoresDatesInUtc;
 
 /**
  * A saved phone number.
@@ -17,7 +18,7 @@ use Auth;
 class Phone extends Model
 {
 
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, StoresDatesInUtc;
 
     protected $table = 'phones';
 

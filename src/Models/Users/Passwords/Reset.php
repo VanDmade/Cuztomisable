@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use VanDmade\Cuztomisable\Enums\SentVia;
 use VanDmade\Cuztomisable\Concerns\SoftDeletes;
+use VanDmade\Cuztomisable\Concerns\StoresDatesInUtc;
 
 /**
  * A password-reset request.
@@ -16,7 +17,7 @@ use VanDmade\Cuztomisable\Concerns\SoftDeletes;
 class Reset extends Model
 {
 
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, StoresDatesInUtc;
 
     protected $table = 'user_password_resets';
 

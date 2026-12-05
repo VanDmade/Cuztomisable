@@ -3,7 +3,7 @@
         <div class="card pa-6" style="max-width: 600px; margin: auto;">
             <div class="d-flex align-items-center position-relative">
                 <label for="cz-image-upload" class="position-relative me-3 cz-image-input" title="Change photo">
-                    <cz-image :src="preview || user?.image || $url+'profile.png'"
+                    <cz-image :src="preview || user?.image || $url+'default/profile.jpg'"
                         alt="User Photo"
                         img-class="rounded-circle cz-image" />
                     <span class="cz-image-toggle material-icons" aria-hidden="true">edit</span>

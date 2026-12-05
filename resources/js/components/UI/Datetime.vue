@@ -145,12 +145,14 @@
 </template>
 <script>
 // Shared engine behind cz-datepicker, cz-timepicker and cz-datetimepicker.
-// Values are plain local wall-clock strings (no timezone conversion) so they round-trip
-// cleanly through Laravel validation/casts:
+// The server keeps every moment in UTC, so a datetime picker (with the utc prop - on by default) shows the viewer
+// their own local time and hands back UTC: it reads 'YYYY-MM-DD HH:mm:ss' (UTC) or anything with Z / an offset, and
+// emits an ISO string in UTC ('2026-12-03T15:00:00Z'). Dates and times on their own aren't moments and pass through
+// as they are:
 //   date      -> 'YYYY-MM-DD'
 //   time      -> 'HH:mm' (or 'HH:mm:ss' with the seconds prop)
-//   datetime  -> 'YYYY-MM-DD HH:mm' (or 'YYYY-MM-DD HH:mm:ss')
-// Because every value is zero-padded and fixed-width, min/max checks are plain string compares.
+// Inside, everything's a local wall-clock string - zero-padded and fixed-width, so min/max checks are plain string
+// compares.
 // min/max also accept 'now', which is re-read each time the picker opens.
 const pad = (n) => String(n).padStart(2, '0');
 const toIso = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
@@ -158,6 +160,29 @@ const fromDate = (date) => toIso(date.getFullYear(), date.getMonth(), date.getDa
 const toDate = (iso) => {
     const [y, m, d] = iso.split('-').map(Number);
     return new Date(y, m - 1, d);
+};
+// A moment from the server - UTC unless it says otherwise - as this browser's local wall clock
+const utcToLocal = (value, withSeconds) => {
+    const str = String(value).trim();
+    if (!/\d{4}-\d{2}-\d{2}[T\s]\d{1,2}:\d{2}/.test(str)) {
+        return value;
+    }
+    const hasZone = /(Z|[+-]\d{2}:?\d{2})$/i.test(str);
+    const at = new Date(hasZone ? str.replace(' ', 'T') : str.replace(' ', 'T') + 'Z');
+    if (Number.isNaN(at.getTime())) {
+        return value;
+    }
+    const time = `${pad(at.getHours())}:${pad(at.getMinutes())}` + (withSeconds ? `:${pad(at.getSeconds())}` : '');
+    return `${fromDate(at)} ${time}`;
+};
+// This browser's local wall clock ('YYYY-MM-DD HH:mm[:ss]') as the moment in UTC, for the server
+const localToUtc = (value) => {
+    const match = String(value).match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})(?::(\d{2}))?$/);
+    if (!match) {
+        return value;
+    }
+    const [, y, m, d, h, mi, s] = match.map(Number);
+    return new Date(y, m - 1, d, h, mi, s || 0).toISOString().replace('.000Z', 'Z');
 };
 
 export default {
@@ -219,7 +244,8 @@ export default {
         },
         resolveBound: function(value) {
             if (value !== 'now') {
-                return value;
+                // A min/max from the server is a UTC moment too - compared in the viewer's local time, like the value
+                return this.convertsUtc && value ? utcToLocal(value, this.seconds) : value;
             }
             const now = this.now;
             return this.build(fromDate(now), now.getHours(), now.getMinutes(), now.getSeconds());
@@ -251,6 +277,10 @@ export default {
         },
         emitValue: function(value) {
             value = value === '' ? '' : this.clamp(value);
+            // A moment goes back to the server in UTC
+            if (value !== '' && this.convertsUtc) {
+                value = localToUtc(value);
+            }
             this.errorList = [];
             this.$emit('update:modelValue', value);
             this.$emit('change', value);
@@ -422,8 +452,12 @@ export default {
         icon: function() {
             return { date: 'calendar_today', time: 'schedule', datetime: 'event' }[this.mode];
         },
+        // Converted between the server's UTC and the viewer's local time - a datetime with the utc prop
+        convertsUtc: function() {
+            return this.mode === 'datetime' && this.utc;
+        },
         parts: function() {
-            return this.parse(this.modelValue);
+            return this.parse(this.convertsUtc && this.modelValue ? utcToLocal(this.modelValue, this.seconds) : this.modelValue);
         },
         hasValue: function() {
             return this.hasDate ? this.parts.date != null : this.parts.hour != null;
@@ -616,6 +650,8 @@ export default {
     },
     props: {
         modelValue: { type: [String, Number], default: '' },
+        // A datetime's value is UTC (the server's) - shown in local time. Off for a wall-clock time with no timezone
+        utc: { type: Boolean, default: true },
         mode: { type: String, default: 'date', validator: (value) => ['date', 'time', 'datetime'].includes(value) },
         label: { type: String, default: null },
         placeholder: { type: String, default: '' },

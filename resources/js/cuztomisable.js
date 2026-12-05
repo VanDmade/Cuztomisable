@@ -199,7 +199,9 @@ function parseRouteFromUrl(url) {
         route.name = 'message';
     }
 
-    route.meta = route.name ? (ROUTE_META[route.name] ?? {}) : {};
+    // The app's own pages (activities, teams...) aren't named here - they open in the portal layout, so they're portal
+    // pages: signed in, and moving between them shows the full-page loader the same as the package's own
+    route.meta = route.name ? (ROUTE_META[route.name] ?? {}) : { authentication: true };
     return route;
 }
 function visit(to, replace = false) {
@@ -228,9 +230,11 @@ router.on('finish', () => {
         return;
     }
     routeTransitionLoading = false;
+    // Held a moment longer (half a second on top of the fade) - so the new page has drawn and loaded its first data
+    // before the loader lifts
     setTimeout(() => {
         store.commit('SET_LOADING', false);
-    }, 120);
+    }, 620);
 });
 router.on('navigate', (event) => {
     Object.assign(routeState, parseRouteFromUrl(event.detail.page.url));

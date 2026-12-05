@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use VanDmade\Cuztomisable\Models\Users;
 use Auth;
+use VanDmade\Cuztomisable\Concerns\StoresDatesInUtc;
 
 /**
  * A logged application error.
@@ -14,7 +15,7 @@ use Auth;
 class Error extends Model
 {
 
-    use HasFactory;
+    use HasFactory, StoresDatesInUtc;
 
     protected $table = 'error_logs';
 

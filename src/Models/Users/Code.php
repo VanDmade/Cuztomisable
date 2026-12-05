@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use VanDmade\Cuztomisable\Enums\SentVia;
 use VanDmade\Cuztomisable\Concerns\SoftDeletes;
+use VanDmade\Cuztomisable\Concerns\StoresDatesInUtc;
 
 /**
  * A one-time MFA code issued during login.
@@ -14,7 +15,7 @@ use VanDmade\Cuztomisable\Concerns\SoftDeletes;
 class Code extends Model
 {
 
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, StoresDatesInUtc;
 
     protected $table = 'user_codes';
 

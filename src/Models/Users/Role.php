@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use VanDmade\Cuztomisable\Concerns\Auditable;
 use VanDmade\Cuztomisable\Concerns\SoftDeletes;
 use VanDmade\Cuztomisable\Models\Roles;
+use VanDmade\Cuztomisable\Concerns\StoresDatesInUtc;
 
 /**
  * The link between a user and a role.
@@ -15,7 +16,7 @@ use VanDmade\Cuztomisable\Models\Roles;
 class Role extends Model
 {
 
-    use HasFactory, Auditable, SoftDeletes;
+    use HasFactory, Auditable, SoftDeletes, StoresDatesInUtc;
 
     protected $table = 'user_roles';
 

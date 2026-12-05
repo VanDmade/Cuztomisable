@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use VanDmade\Cuztomisable\Concerns\Auditable;
 use VanDmade\Cuztomisable\Concerns\SoftDeletes;
 use VanDmade\Cuztomisable\Models\Roles;
+use VanDmade\Cuztomisable\Concerns\StoresDatesInUtc;
 
 /**
  * A permission that can be granted to a role or directly to a user.
@@ -16,7 +17,7 @@ use VanDmade\Cuztomisable\Models\Roles;
 class Permission extends Model
 {
 
-    use HasFactory, Auditable, SoftDeletes;
+    use HasFactory, Auditable, SoftDeletes, StoresDatesInUtc;
 
     protected $table = 'permissions';
 

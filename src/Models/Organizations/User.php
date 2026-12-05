@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\Concerns\AsPivot;
 use VanDmade\Cuztomisable\Enums\Organizations\Role;
+use VanDmade\Cuztomisable\Concerns\StoresDatesInUtc;
 
 /**
  * A user's membership in an organization. Used as a BelongsToMany::using() pivot model (see
@@ -16,7 +17,7 @@ use VanDmade\Cuztomisable\Enums\Organizations\Role;
 class User extends Model
 {
 
-    use HasFactory, AsPivot;
+    use HasFactory, AsPivot, StoresDatesInUtc;
 
     protected $table = 'organization_user';
 
