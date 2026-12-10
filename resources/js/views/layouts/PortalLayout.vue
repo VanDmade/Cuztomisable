@@ -148,8 +148,10 @@ export default {
         navigation: function() {
             const nav = this.$cuztomisable?.navigation;
             if (Array.isArray(nav) && nav.length) {
-                // A link with a permission (config cuztomisable.app.navigation) is only shown to those who have it
-                return nav.filter((item) => !item.permission || this.$store.getters.hasPermission(item.permission));
+                // A link with a permission (config cuztomisable.app.navigation) is only shown to those who have it,
+                // and one marked admin only to admins
+                return nav.filter((item) => (!item.permission || this.$store.getters.hasPermission(item.permission))
+                    && (!item.admin || !!this.$store.state.user?.admin));
             }
             return [];
         },

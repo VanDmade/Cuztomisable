@@ -14,7 +14,7 @@ use Inertia\Inertia;
 use VanDmade\Cuztomisable\Console\Commands\InstallCommand;
 use VanDmade\Cuztomisable\Http\Controllers\BrandingController;
 use VanDmade\Cuztomisable\Middleware\CheckPermission;
-use VanDmade\Cuztomisable\Middleware\Idempotent::class
+use VanDmade\Cuztomisable\Middleware\Idempotent;
 use VanDmade\Cuztomisable\Middleware\RequireAdmin;
 use VanDmade\Cuztomisable\Middleware\RequireCurrentTerms;
 use VanDmade\Cuztomisable\Middleware\RequireQuestionnaire;
