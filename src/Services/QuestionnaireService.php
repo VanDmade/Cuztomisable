@@ -5,6 +5,7 @@ namespace VanDmade\Cuztomisable\Services;
 use Exception;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -158,6 +159,73 @@ final class QuestionnaireService
                 'active' => $question->active,
                 'answers' => $question->answers_count,
             ])->values()->all();
+    }
+
+    /**
+     * A page of everyone who's answered anything - newest first, searched by name or email - with each answer as it
+     * reads (a choice's label, Yes / No, a list for several) under its question's id. questions: every question, in
+     * order, for the headings.
+     */
+    public function adminAnswers(?string $search = null, int $page = 1, int $perPage = 25): array
+    {
+        $model = config('auth.providers.users.model');
+        $users = $model::query()
+            ->whereIn('id', Answer::query()->select('user_id'))
+            ->when($search, function($query) use ($search) {
+                $query->where(fn($inner) => $inner->where('name', 'like', '%'.$search.'%')->orWhere('email', 'like', '%'.$search.'%'));
+            })
+            ->addSelect(['answered_at' => Answer::query()->selectRaw('MAX(created_at)')->whereColumn('user_id', $model::query()->getModel()->getQualifiedKeyName())])
+            ->orderByDesc('answered_at')
+            ->orderByDesc('id')
+            ->paginate($perPage, ['*'], 'page', $page);
+        $questions = Question::orderBy('order')->orderBy('id')->get()->keyBy('id');
+        $answers = Answer::whereIn('user_id', $users->pluck('id'))->get()->groupBy('user_id');
+        $required = $questions->where('active', true)->where('required', true)->keys();
+        return [
+            'questions' => $questions->values()->map(fn(Question $question) => [
+                'id' => $question->id,
+                'key' => $question->key,
+                'title' => $this->translate($question->title),
+                'active' => $question->active,
+            ])->all(),
+            'users' => $users->getCollection()->map(function(Model $user) use ($questions, $answers, $required) {
+                $theirs = ($answers[$user->id] ?? collect())->keyBy('questionnaire_question_id');
+                return [
+                    'id' => $user->id,
+                    'name' => $user->name,
+                    'email' => $user->email,
+                    'answered_at' => $user->answered_at ? Carbon::parse($user->answered_at, 'UTC')->toIso8601String() : null,
+                    // Every required question in use answered
+                    'completed' => $required->every(fn($id) => $theirs->has($id)),
+                    'answers' => $theirs->mapWithKeys(fn(Answer $answer, $id) => [
+                        $id => $questions->has($id) ? $this->readable($questions[$id], $answer) : null,
+                    ])->all(),
+                ];
+            })->values()->all(),
+            'page' => $users->currentPage(),
+            'last_page' => $users->lastPage(),
+            'total' => $users->total(),
+        ];
+    }
+
+    // An answer as it reads - a choice's label, Yes / No, several joined up, or the 'other' label
+    private function readable(Question $question, Answer $answer): ?string
+    {
+        if ($answer->other) {
+            return $this->translate($question->setting('other_label', 'cuztomisable/questionnaire.other'));
+        }
+        $value = $answer->value;
+        if ($value === null || $value === '') {
+            return null;
+        }
+        if ($question->type === 'boolean') {
+            return filter_var($value, FILTER_VALIDATE_BOOLEAN) ? __('cuztomisable/questionnaire.admin.yes') : __('cuztomisable/questionnaire.admin.no');
+        }
+        $labels = collect($question->options ? $this->translateOptions($question->options) : [])
+            // By the value as text - a choice like 10.5 can't be an array key as it is
+            ->mapWithKeys(fn($option) => [(string) $option['value'] => $option['label']]);
+        $label = fn($one) => (string) ($labels[(string) $one] ?? $one);
+        return is_array($value) ? implode(', ', array_map($label, $value)) : $label($value);
     }
 
     /** What the admin form can pick from - question types, option sources and the tables answers may go into. */

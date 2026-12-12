@@ -25,6 +25,7 @@ return [
         'max' => 'This field is too long.',
         'image' => 'Please upload a valid image file.',
         'mimes' => 'This file type isn\'t supported.',
+        'profanity' => 'Please keep it clean - leave out the bad language.',
         'phone' => [
             'size' => 'Please enter a valid phone number.',
         ],

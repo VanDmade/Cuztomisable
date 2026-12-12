@@ -5,6 +5,7 @@ namespace VanDmade\Cuztomisable\Http\Controllers;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Throwable;
+use VanDmade\Cuztomisable\Http\Requests\QuestionnaireAnswersRequest;
 use VanDmade\Cuztomisable\Http\Requests\QuestionnaireOptionsRequest;
 use VanDmade\Cuztomisable\Http\Requests\QuestionnaireOrderRequest;
 use VanDmade\Cuztomisable\Http\Requests\QuestionnaireQuestionRequest;
@@ -71,6 +72,21 @@ class QuestionnaireController extends CuztomisableController
                 'questions' => $this->questionnaireService->adminList(),
                 'choices' => $this->questionnaireService->adminChoices(),
             ]);
+        } catch (Throwable $error) {
+            return $this->error($error);
+        }
+    }
+
+    // Everyone's answers, a page at a time - the Answers tab on the admin page
+    public function adminAnswers(QuestionnaireAnswersRequest $request): JsonResponse
+    {
+        try {
+            $data = $request->validated();
+            return $this->success($this->questionnaireService->adminAnswers(
+                $data['search'] ?? null,
+                (int) ($data['page'] ?? 1),
+                (int) ($data['per_page'] ?? 25)
+            ));
         } catch (Throwable $error) {
             return $this->error($error);
         }

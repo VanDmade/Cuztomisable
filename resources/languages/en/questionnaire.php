@@ -8,6 +8,8 @@ return [
         'saved' => 'The question was saved.',
         'reordered' => 'The questions were reordered.',
         'deleted' => 'The question was deleted. Answers already given to it are kept.',
+        'yes' => 'Yes',
+        'no' => 'No',
         'errors' => [
             'choices_required' => 'Add at least one choice, or pick where the choices come from.',
             'column_missing' => 'The :table table has no column with that name.',

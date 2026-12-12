@@ -207,6 +207,7 @@ Route::group(['middleware' => ['auth:sanctum', 'require-current-terms']], functi
         // Managing the questions - admin area
         Route::middleware(['permission:manage-questionnaire'])->group(function() {
             Route::get('/questionnaire/questions', 'adminList');
+            Route::get('/questionnaire/answers', 'adminAnswers');
             Route::post('/questionnaire/questions/order', 'adminReorder');
             Route::get('/questionnaire/question/{id}', 'adminGet');
             Route::post('/questionnaire/question/{id?}', 'adminSave');

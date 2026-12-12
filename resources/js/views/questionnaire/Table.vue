@@ -1,6 +1,7 @@
 <!--
-    Admin page for the questionnaire's questions - like Settings, one row each, and dragged up and down to set the
-    order they're asked in. Each opens in a form to edit, and questions can be switched off without losing answers.
+    Admin page for the questionnaire. Questions: like Settings, one row each, dragged up and down to set the order
+    they're asked in - each opens in a form to edit, and questions can be switched off without losing answers.
+    Answers: what everyone said (Answers.vue). The tab is kept in the address (?tab=answers).
 -->
 <template>
     <div class="page table-page container-fluid">
@@ -8,13 +9,23 @@
             <div>
                 <h3 class="card-title">Questionnaire</h3>
                 <h6 class="card-subtitle text-muted mb-0">
-                    The questions users are asked until they've answered them - new and existing accounts alike. Drag a
-                    question to change the order.
+                    <template v-if="tab === 'questions'">
+                        The questions users are asked until they've answered them - new and existing accounts alike. Drag a
+                        question to change the order.
+                    </template>
+                    <template v-else>What everyone answered - the first answer they gave to each question.</template>
                 </h6>
             </div>
-            <button type="button" class="button button--primary" @click="edit(null)">Add Question</button>
+            <button v-if="tab === 'questions'" type="button" class="button button--primary" @click="edit(null)">Add Question</button>
         </div>
-        <cz-loading v-if="loading" :loading="loading" :large="false" :full="false" />
+        <div class="cz-tabs-row mb-4">
+            <div class="cz-tabs" role="tablist">
+                <button type="button" role="tab" class="cz-tab" :class="{ active: tab === 'questions' }" :aria-selected="tab === 'questions'" @click="setTab('questions')">Questions</button>
+                <button type="button" role="tab" class="cz-tab" :class="{ active: tab === 'answers' }" :aria-selected="tab === 'answers'" @click="setTab('answers')">Answers</button>
+            </div>
+        </div>
+        <questionnaire-answers v-if="tab === 'answers'" />
+        <cz-loading v-else-if="loading" :loading="loading" :large="false" :full="false" />
         <div v-else class="cz-settings-list">
             <!-- Laid out like a question row, so the empty list looks the same as a full one -->
             <div v-if="questions.length === 0" class="cz-settings-row">
@@ -76,6 +87,7 @@
     </div>
 </template>
 <script>
+import QuestionnaireAnswers from './Answers.vue';
 import QuestionnaireForm from './Form.vue';
 export default {
     data: function() {
@@ -87,12 +99,17 @@ export default {
             deleteId: null,
             dragIndex: null,
             overIndex: null,
+            tab: this.$route?.query?.tab === 'answers' ? 'answers' : 'questions',
         };
     },
     created: function() {
         this.load();
     },
     methods: {
+        setTab: function(tab) {
+            this.tab = tab;
+            this.$router.replace({ query: { ...this.$route.query, tab: tab === 'answers' ? 'answers' : undefined } });
+        },
         load: function() {
             axios.get('/questionnaire/questions').then(({ data }) => {
                 this.questions = data.questions ?? [];
@@ -147,6 +164,7 @@ export default {
         },
     },
     components: {
+        QuestionnaireAnswers,
         QuestionnaireForm,
     },
 }
@@ -197,5 +215,21 @@ export default {
 .cz-questionnaire-badge--on {
     background: rgba(0, 150, 136, 0.12);
     color: #00796B;
+}
+/* Phones: the heading's button goes under the text, and a question's badges and buttons wrap under it */
+@media (max-width: 576px) {
+    .cz-questionnaire-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .cz-questionnaire-row {
+        flex-wrap: wrap;
+    }
+    .cz-questionnaire-row .cz-settings-row-info {
+        flex-basis: calc(100% - 80px);
+    }
+    .cz-questionnaire-grip {
+        display: none;
+    }
 }
 </style>

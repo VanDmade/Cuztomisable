@@ -101,6 +101,7 @@ class CuztomisableServiceProvider extends ServiceProvider
         $this->mergeConfigFrom(__DIR__.'/../config/social.php', 'cuztomisable.social');
         $this->mergeConfigFrom(__DIR__.'/../config/questionnaire.php', 'cuztomisable.questionnaire');
         $this->mergeConfigFrom(__DIR__.'/../config/idempotency.php', 'cuztomisable.idempotency');
+        $this->mergeConfigFrom(__DIR__.'/../config/profanity.php', 'cuztomisable.profanity');
         $this->configureSocialiteServices();
         $this->app->bind(SmsProviderInterface::class, config('cuztomisable.sms_provider', AwsSnsSmsProvider::class));
         // Separates the resources into sections to allow for ease of re-publishing and organization.
