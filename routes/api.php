@@ -4,6 +4,7 @@ use VanDmade\Cuztomisable\Http\Controllers\OrganizationController;
 use VanDmade\Cuztomisable\Http\Controllers\SettingsController;
 use VanDmade\Cuztomisable\Http\Controllers\TermsController;
 use VanDmade\Cuztomisable\Http\Controllers\PermissionController;
+use VanDmade\Cuztomisable\Http\Controllers\PushController;
 use VanDmade\Cuztomisable\Http\Controllers\QuestionnaireController;
 use VanDmade\Cuztomisable\Http\Controllers\RoleController;
 use VanDmade\Cuztomisable\Http\Controllers\FormController;
@@ -213,6 +214,16 @@ Route::group(['middleware' => ['auth:sanctum', 'require-current-terms']], functi
             Route::post('/questionnaire/question/{id?}', 'adminSave');
             Route::delete('/questionnaire/question/{id}', 'adminDelete');
         });
+    });
+    // Push notifications - see docs/14-push-notifications.md
+    Route::controller(PushController::class)->group(function() {
+        Route::get('/push', 'show');
+        Route::post('/push/device', 'register')
+            ->middleware('throttler:push.device,actor');
+        Route::delete('/push/device', 'forget')
+            ->middleware('throttler:push.device,actor');
+        Route::post('/push/preference', 'preference')
+            ->middleware('throttler:push.preference,actor');
     });
     Route::controller(TermsController::class)->group(function() {
         Route::get('/terms/status', 'status');

@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Routing\Router;
 use Inertia\Inertia;
 use VanDmade\Cuztomisable\Console\Commands\InstallCommand;
+use VanDmade\Cuztomisable\Console\Commands\PushCommand;
 use VanDmade\Cuztomisable\Http\Controllers\BrandingController;
 use VanDmade\Cuztomisable\Middleware\CheckPermission;
 use VanDmade\Cuztomisable\Middleware\Idempotent;
@@ -20,6 +21,8 @@ use VanDmade\Cuztomisable\Middleware\RequireCurrentTerms;
 use VanDmade\Cuztomisable\Middleware\RequireQuestionnaire;
 use VanDmade\Cuztomisable\Middleware\Throttler;
 use VanDmade\Cuztomisable\Models\Users\User;
+use VanDmade\Cuztomisable\Push\ExpoPushProvider;
+use VanDmade\Cuztomisable\Push\PushProviderInterface;
 use VanDmade\Cuztomisable\Sms\AwsSnsSmsProvider;
 use VanDmade\Cuztomisable\Sms\SmsProviderInterface;
 
@@ -44,6 +47,7 @@ class CuztomisableServiceProvider extends ServiceProvider
         if ($this->app->runningInConsole()) {
             $this->commands([
                 InstallCommand::class,
+                PushCommand::class,
             ]);
         }
         Route::prefix('api')
@@ -100,10 +104,12 @@ class CuztomisableServiceProvider extends ServiceProvider
         $this->mergeConfigFrom(__DIR__.'/../config/passwords.php', 'cuztomisable.account.passwords');
         $this->mergeConfigFrom(__DIR__.'/../config/social.php', 'cuztomisable.social');
         $this->mergeConfigFrom(__DIR__.'/../config/questionnaire.php', 'cuztomisable.questionnaire');
+        $this->mergeConfigFrom(__DIR__.'/../config/push.php', 'cuztomisable.push');
         $this->mergeConfigFrom(__DIR__.'/../config/idempotency.php', 'cuztomisable.idempotency');
         $this->mergeConfigFrom(__DIR__.'/../config/profanity.php', 'cuztomisable.profanity');
         $this->configureSocialiteServices();
         $this->app->bind(SmsProviderInterface::class, config('cuztomisable.sms_provider', AwsSnsSmsProvider::class));
+        $this->app->bind(PushProviderInterface::class, config('cuztomisable.push.provider', ExpoPushProvider::class));
         // Separates the resources into sections to allow for ease of re-publishing and organization.
         $framework = [
             __DIR__.'/../resources/js/bootstrap.js' => resource_path('js/bootstrap.js'),

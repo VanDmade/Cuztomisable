@@ -11,4 +11,9 @@ return [
         'options' => ['attempts' => 60, 'decay_seconds' => 60],
         'save' => ['attempts' => 30, 'decay_seconds' => 60],
     ],
+    // The app registers its phone each time it opens, and switches get flicked back and forth
+    'push' => [
+        'device' => ['attempts' => 30, 'decay_seconds' => 60],
+        'preference' => ['attempts' => 60, 'decay_seconds' => 60],
+    ],
 ];
